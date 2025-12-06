@@ -31,6 +31,8 @@ All container images have moved from `ghcr.io/kubeflow/kubeflow/` to `ghcr.io/ku
 
 ### Resource Naming Changes
 
+#### Central Dashboard
+
 The Central Dashboard component has been renamed from `centraldashboard` to `dashboard`:
 
 | Resource Type | V1 Name | V2 Name |
@@ -44,6 +46,24 @@ The Central Dashboard component has been renamed from `centraldashboard` to `das
 | ClusterRoleBinding | `centraldashboard` | `dashboard` |
 | Role | `centraldashboard` | `dashboard` |
 | RoleBinding | `centraldashboard` | `dashboard` |
+
+#### PodDefaults Webhook
+
+The PodDefaults Webhook component has been renamed from `admission-webhook-*` to `poddefaults-webhook-*`:
+
+| Resource Type | V1 Name | V2 Name |
+|---------------|---------|---------|
+| Deployment | `admission-webhook-deployment` | `poddefaults-webhook-deployment` |
+| Service | `admission-webhook-service` | `poddefaults-webhook-service` |
+| ServiceAccount | `admission-webhook-service-account` | `poddefaults-webhook-service-account` |
+| ClusterRole | `admission-webhook-cluster-role` | `poddefaults-webhook-cluster-role` |
+| ClusterRoleBinding | `admission-webhook-cluster-role-binding` | `poddefaults-webhook-cluster-role-binding` |
+| MutatingWebhookConfiguration | `admission-webhook-mutating-webhook-configuration` | `poddefaults-webhook-mutating-webhook-configuration` |
+| Certificate (cert-manager) | `admission-webhook-cert` | `poddefaults-webhook-cert` |
+
+#### Profile Controller & Access Management
+
+The Profile Controller and Access Management (KFAM) components retain the same resource names between V1 and V2. Only the container image locations have changed.
 
 ### Label Changes
 
